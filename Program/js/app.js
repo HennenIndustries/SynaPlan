@@ -869,13 +869,39 @@ function preparePrintView() {
 // ── Init ──
 document.addEventListener('DOMContentLoaded', async function () {
   // Show loading state while connecting to Supabase
-  document.getElementById('main-content').innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:16px;">
-      <div style="font-size:36px;animation:spin 1s linear infinite;">&#9696;</div>
-      <div style="font-size:15px;color:var(--color-text-muted);">Connecting to database…</div>
-    </div>`;
+  function showLoading(msg) {
+    document.getElementById('main-content').innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:16px;">
+        <div style="font-size:36px;animation:spin 1s linear infinite;">&#9696;</div>
+        <div style="font-size:15px;color:var(--color-text-muted);">${msg}</div>
+      </div>`;
+  }
+  function showError(msg) {
+    document.getElementById('main-content').innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:16px;padding:32px;text-align:center;">
+        <div style="font-size:40px;">⚠️</div>
+        <div style="font-size:16px;font-weight:700;color:var(--color-danger);">Could not connect to database</div>
+        <div style="font-size:13px;color:var(--color-text-muted);max-width:380px;">${msg}</div>
+        <button class="btn btn-primary" onclick="location.reload()">Retry</button>
+      </div>`;
+  }
 
-  await window.GCA.data.init();
+  showLoading('Connecting to database…');
+
+  try {
+    // Timeout after 15 seconds
+    const initWithTimeout = Promise.race([
+      window.GCA.data.init(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000))
+    ]);
+    await initWithTimeout;
+  } catch (err) {
+    const msg = err.message === 'timeout'
+      ? 'Connection timed out. Check your internet connection and try again.'
+      : 'Database error: ' + err.message + '. Check your internet connection and try again.';
+    showError(msg);
+    return;
+  }
 
   // Populate course selector
   populateCourseSelect();

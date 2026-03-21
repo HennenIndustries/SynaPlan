@@ -98,7 +98,7 @@ window.GCA.data = (function () {
   // ── Init ──
   async function init() {
     const { data: coursesData, error } = await sb.from('courses').select('*');
-    if (error) { console.error('[SynaPlan] Failed to load courses:', error.message); return; }
+    if (error) throw new Error(error.message);
 
     _courses = (coursesData || []).map(r => ({ id: r.id, name: r.name, seeded: r.seeded }));
 
