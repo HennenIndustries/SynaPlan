@@ -27,10 +27,10 @@ window.GCA.data = (function () {
 
   // ── Field mapping: camelCase JS ↔ snake_case DB ──
   function zoneToDb(z) {
-    return { id: z.id, course_id: _activeCourseId, name: z.name, area_acres: z.areaAcres || null, notes: z.notes || '' };
+    return { id: z.id, course_id: _activeCourseId, name: z.name, area_acres: z.areaAcres || null, notes: z.notes || '', color: z.color || '#29B5E8', short_code: z.shortCode || '' };
   }
   function zoneFromDb(r) {
-    return { id: r.id, name: r.name, areaAcres: r.area_acres, notes: r.notes || '' };
+    return { id: r.id, name: r.name, areaAcres: r.area_acres, notes: r.notes || '', color: r.color || '#29B5E8', shortCode: r.short_code || '' };
   }
 
   function productToDb(p) {
