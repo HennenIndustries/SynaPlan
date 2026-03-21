@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynaPlan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+</head>
+<body>
+  <div id="app">
+    <nav id="sidebar">
+      <div id="sidebar-header">
+        <div id="sidebar-logo"><img src="images/logo.png" alt="SynaPlan Logo" id="logo-img"></div>
+        <div id="sidebar-titles">
+          <div id="sidebar-app-name">SynaPlan</div>
+        </div>
+      </div>
+      <div id="course-selector-wrap">
+        <select id="course-select" title="Switch course"></select>
+        <button id="add-course-btn" title="Add new course">+</button>
+        <button id="rename-course-btn" title="Rename course">&#9998;</button>
+        <button id="delete-course-btn" title="Delete course">&#128465;</button>
+      </div>
+      <ul id="nav-links">
+        <li><a href="#calendar" class="nav-link" data-view="calendar">
+          <span class="nav-icon">&#128197;</span> Calendar
+        </a></li>
+        <li><a href="#schedule" class="nav-link" data-view="schedule">
+          <span class="nav-icon">&#128203;</span> Schedule
+        </a></li>
+        <li><a href="#products" class="nav-link" data-view="products">
+          <span class="nav-icon">&#9879;</span> Products
+        </a></li>
+        <li><a href="#history" class="nav-link" data-view="history">
+          <span class="nav-icon">&#128196;</span> History
+        </a></li>
+        <li><a href="#report" class="nav-link" data-view="report">
+          <span class="nav-icon">&#128202;</span> Report
+        </a></li>
+        <li><a href="#settings" class="nav-link" data-view="settings">
+          <span class="nav-icon">&#9881;</span> Settings
+        </a></li>
+      </ul>
+      <div id="sidebar-footer">
+        <button id="albert-mode-btn" class="btn btn-outline-light btn-sm" title="Reduces application rates by 0.5x">
+          <img src="images/albert.jpg" alt="Albert" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px;"> Albert Mode: <span id="albert-mode-label">OFF</span>
+        </button>
+        <button id="print-report-btn" class="btn btn-outline-light btn-sm">
+          &#128438; Print Yearly Report
+        </button>
+        <div id="sidebar-super-name"></div>
+      </div>
+    </nav>
+    <main id="main-content">
+      <!-- Views render here -->
+    </main>
+  </div>
+
+  <!-- Print-only container -->
+  <div id="print-container" aria-hidden="true"></div>
+
+  <!-- Modal overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal" class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Slide panel -->
+  <div id="slide-overlay" class="slide-overlay hidden"></div>
+  <div id="slide-panel" class="slide-panel">
+    <div class="slide-panel-header">
+      <h3 id="slide-panel-title"></h3>
+      <button class="modal-close" id="slide-panel-close-btn">&times;</button>
+    </div>
+    <div class="slide-panel-body" id="slide-panel-body"></div>
+  </div>
+
+  <!-- Scripts — load order matters -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/views/products.js"></script>
+  <script src="js/views/schedule.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/views/history.js"></script>
+  <script src="js/views/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
